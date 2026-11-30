@@ -182,6 +182,7 @@
     }
 
     var daysBox = $("[data-days]"), slotsBox = $("[data-slots]"), summary = $("[data-summary]"), err = $("[data-error]");
+    var okBox = $("[data-ok]");
     var closed = B.closedDays || [0];
     var slots = B.slots || [];
 
@@ -193,6 +194,8 @@
       for (var i = 0; i < (open ? 42 : 14) && shown < (open ? 4 : 14); i++) {
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
         if (open && open.indexOf(d.getDay()) === -1) continue;
+        // hoy solo se ofrece si todavía queda alguna hora (con 90 min de margen)
+        if (i === 0 && slots.length && slots.every(function (s) { var q = s.split(":"); return +q[0] * 60 + +q[1] < now.getHours() * 60 + now.getMinutes() + 90; })) continue;
         shown++;
         var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
         var lab = document.createElement("label");
@@ -239,6 +242,7 @@
       if (e.target.name === "dia") renderSlots();
       updateSummary();
       err.textContent = "";
+      if (okBox) okBox.hidden = true;
     });
 
     function validate() {
@@ -264,6 +268,12 @@
       e.preventDefault();
       var v = validate(); if (!v) return;
       var a = document.createElement("a"); a.href = waUrl(message(v)); a.target = "_blank"; a.rel = "noopener"; document.body.appendChild(a); a.click(); a.remove();
+      // Sin esto el cliente puede creer que la cita ya está pedida sin haber enviado el WhatsApp
+      if (okBox) {
+        okBox.textContent = "Se ha abierto WhatsApp con tu cita ya escrita. Pulsa enviar allí: hasta que no la envías, no nos llega. ";
+        var again = document.createElement("a"); again.href = a.href; again.target = "_blank"; again.rel = "noopener"; again.textContent = "¿No se ha abierto? Ábrelo aquí.";
+        okBox.appendChild(again); okBox.hidden = false;
+      }
     });
     $("[data-mail]").addEventListener("click", function () {
       var v = validate(); if (!v) return;

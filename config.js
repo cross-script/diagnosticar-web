@@ -7,7 +7,7 @@
   window.__BRAND__ = {
     name: "DiagnosticarBCN",
 
-    // --- Contacto (PENDIENTE: datos reales de Lorenzo) ---------------------
+    // --- Contacto ------------------------------------------------------------
     whatsapp: "34634445183",            // con prefijo de país, sin + ni espacios
     phoneDisplay: "+34 634 445 183",
     email: "hola@diagnosticarbcn.com",
@@ -18,7 +18,7 @@
 
     // --- Zona y horario ------------------------------------------------------
     area: "Barcelona y alrededores",              // fuera de Barcelona, con un coste adicional
-    hours: "Citas los sábados",
+    hours: "Sábados · 9:00–20:00",
 
     // --- Reservas ------------------------------------------------------------
     // Si tienes Cal.com, pon aquí tu enlace (ej. "lorenzo/diagnostico").

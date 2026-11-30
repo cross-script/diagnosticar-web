@@ -17,10 +17,11 @@
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://diagnosticarbcn.com/">
-  <link rel="icon" href="assets/img/logo.webp?v=20261114" type="image/webp">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@500;700;900&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="icon" href="assets/img/favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="icon" href="assets/img/icon-192.png" type="image/png" sizes="192x192">
+  <link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+  <link rel="preload" href="assets/fonts/big-shoulders-display.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="styles.css?v=20261114">
   <noscript><style>.reveal{opacity:1;transform:none}.splash{display:none}.cp-title em{animation:none}</style></noscript>
   <script type="application/ld+json">
@@ -450,7 +451,7 @@
       <header class="sec-head">
         <p class="eyebrow mono">// 06 · Reserva</p>
         <h2 id="book-title" class="sec-title">Pide tu <em>cita</em></h2>
-        <p class="sec-sub">Si prefieres dejarla pedida, elige día y hora y te la confirmamos. Zona: <span data-brand="area">Barcelona y alrededores</span> · <span data-brand="hours">Citas los sábados</span></p>
+        <p class="sec-sub">Si prefieres dejarla pedida, elige día y hora y te la confirmamos. Zona: <span data-brand="area">Barcelona y alrededores</span> · <span data-brand="hours">Sábados · 9:00–20:00</span></p>
       </header>
 
       <!-- Si hay Cal.com configurado, se monta aquí -->
@@ -490,6 +491,7 @@
             <button type="button" class="btn btn-ghost" data-mail>Enviar por email</button>
           </div>
           <p class="bf-note">Te confirmamos la cita en cuanto la recibimos.</p>
+          <p class="bf-ok" data-ok role="status" hidden></p>
           <p class="bf-error" data-error role="alert"></p>
         </div>
       </form>
@@ -549,7 +551,7 @@
         <li><a class="ct-card" href="mailto:hola@diagnosticarbcn.com" data-mail-link>
           <span class="mono">Email</span><b data-brand="email">hola@diagnosticarbcn.com</b><i>Para presupuestos y centralitas</i></a></li>
         <li><div class="ct-card">
-          <span class="mono">Zona y horario</span><b data-brand="area">Barcelona y alrededores</b><i data-brand="hours">Citas los sábados</i></div></li>
+          <span class="mono">Zona y horario</span><b data-brand="area">Barcelona y alrededores</b><i data-brand="hours">Sábados · 9:00–20:00</i></div></li>
       </ul>
     </section>
   </main>
