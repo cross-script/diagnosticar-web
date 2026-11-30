@@ -8,8 +8,8 @@
     name: "DiagnosticarBCN",
 
     // --- Contacto (PENDIENTE: datos reales de Lorenzo) ---------------------
-    whatsapp: "34600000000",            // con prefijo de país, sin + ni espacios
-    phoneDisplay: "+34 600 000 000",
+    whatsapp: "34634445183",            // con prefijo de país, sin + ni espacios
+    phoneDisplay: "+34 634 445 183",
     email: "hola@diagnosticarbcn.com",
     instagram: "diagnosticar_bcn",      // usuario sin @
 
