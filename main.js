@@ -187,8 +187,13 @@
 
     if (daysBox.children.length === 0) {
       var now = new Date();
-      for (var i = 0; i < 14; i++) {
+      // openDays (config.js): si existe, solo se ofrecen esos días de la semana (6 = sábado)
+      var open = B.openDays && B.openDays.length ? B.openDays : null;
+      var shown = 0;
+      for (var i = 0; i < (open ? 42 : 14) && shown < (open ? 4 : 14); i++) {
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+        if (open && open.indexOf(d.getDay()) === -1) continue;
+        shown++;
         var iso = d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
         var lab = document.createElement("label");
         var off = closed.indexOf(d.getDay()) !== -1;
@@ -203,7 +208,8 @@
       slotsBox.innerHTML = "";
       var day = form.querySelector('input[name="dia"]:checked');
       if (!day) return;
-      var isToday = day.value === daysBox.querySelector("input").value;
+      var t = new Date();
+      var isToday = day.value === t.getFullYear() + "-" + String(t.getMonth() + 1).padStart(2, "0") + "-" + String(t.getDate()).padStart(2, "0");
       var nowMin = new Date().getHours() * 60 + new Date().getMinutes() + 90;
       slots.forEach(function (s) {
         var p = s.split(":"), m = +p[0] * 60 + +p[1];
