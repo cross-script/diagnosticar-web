@@ -45,12 +45,22 @@
     if (!s) return;
     var seen = false;
     try { seen = sessionStorage.getItem("dbcn-splash") === "1"; } catch (e) {}
-    var hide = function () {
+    var hide = function (e) {
+      if (s.classList.contains("is-done")) return;
+      if (e && e.type) {
+        // Saltada antes de tiempo: el logo y la luz del titulo se encienden ya, sin esperar
+        document.body.classList.add("is-loaded");
+        $$(".cp-logo, .cp-title em").forEach(function (el) { el.style.animation = "none"; void el.offsetWidth; el.style.animation = ""; });
+      }
       s.classList.add("is-done");
+      document.dispatchEvent(new Event("dbcn:intro-done"));
       try { sessionStorage.setItem("dbcn-splash", "1"); } catch (e) {}
     };
     if (seen) { document.body.classList.add("is-loaded"); hide(); return; }
-    setTimeout(hide, 2500);
+    setTimeout(hide, 1500);
+    ["pointerdown", "keydown", "wheel", "touchstart"].forEach(function (ev) {
+      window.addEventListener(ev, hide, { once: true, passive: true });
+    });
   }
 
   /* ---------- Nav ---------- */
@@ -128,7 +138,7 @@
 
   /* ---------- Botones magnéticos ---------- */
   function initMagnetic() {
-    if (!canHover) return;
+    if (!canHover || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     $$("[data-magnetic]").forEach(function (b) {
       b.addEventListener("mousemove", function (e) {
         var r = b.getBoundingClientRect();

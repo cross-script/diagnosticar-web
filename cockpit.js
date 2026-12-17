@@ -919,7 +919,12 @@
       }, 700 + lamps.length * gap + 250);
     }
     var splash = document.querySelector(".splash");
-    setTimeout(bulbCheck, splash && !splash.classList.contains("is-done") ? 2500 : 300);
+    if (splash && !splash.classList.contains("is-done")) {
+      // La intro dura 1,5 s y se puede saltar: la comprobación de luces empieza cuando se va
+      var checked = false, check = function () { if (!checked) { checked = true; setTimeout(bulbCheck, 150); } };
+      document.addEventListener("dbcn:intro-done", check);
+      setTimeout(check, 1700);
+    } else setTimeout(bulbCheck, 300);
 
     // Si deja la cita pedida desde aquí, ya lleva apuntado lo que ha elegido
     var book = sec.querySelector("[data-light-book]");
