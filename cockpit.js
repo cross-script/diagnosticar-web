@@ -620,6 +620,31 @@
     return "Hola, se me ha encendido el testigo «" + d.t + "». ¿Podéis venir a escanear el coche?";
   }
 
+  // Vídeo de fondo de la portada: solo se descarga con JS, en móvil la versión ligera,
+  // nunca con «reducir movimiento» ni con ahorro de datos (queda la imagen fija), y se pausa fuera de pantalla.
+  function initHeroVideo() {
+    Array.prototype.forEach.call(document.querySelectorAll("[data-hero-video]"), initBgVideo);
+    // La pantalla de carga usa el mismo vídeo: al irse, el fondo de la portada sigue en el mismo punto
+    var iv = document.querySelector("[data-ign-video]"), hv = document.querySelector(".cp-video");
+    if (!iv) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { iv.pause(); return; }
+    document.addEventListener("dbcn:intro-done", function () {
+      if (hv && hv.src && iv.currentTime > 0) { try { hv.currentTime = iv.currentTime; } catch (e) {} }
+      setTimeout(function () { iv.pause(); }, 400);
+    }, { once: true });
+  }
+  function initBgVideo(v) {
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var save = navigator.connection && navigator.connection.saveData;
+    if (reduce || save) { v.classList.add("is-on"); return; }
+    v.src = window.matchMedia("(max-width: 820px)").matches ? v.getAttribute("data-src-m") : v.getAttribute("data-src-d");
+    v.addEventListener("playing", function () { v.classList.add("is-on"); }, { once: true });
+    function play() { var p = v.play(); if (p && p.catch) p.catch(function () { v.classList.add("is-on"); }); }
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(function (es) { es[0].isIntersecting ? play() : v.pause(); }).observe(v);
+    } else play();
+  }
+
   // Fondo de la portada: detrás del coche del logo pasan líneas de luz horizontales, como los trazos del propio logo.
   // Están quietas hasta que la simulación «conduce»; entonces corren según la velocidad. Al averiarse, parpadea en ámbar.
   function initRoad(sec) {
@@ -738,6 +763,7 @@
     var simBar = sec.querySelector("[data-sim-bar]"), simLabel = sec.querySelector("[data-sim-label]");
     var simEnd = sec.querySelector("[data-sim-end]"), simJump = sec.querySelector("[data-sim-jump]");
     var road = initRoad(sec);
+    initHeroVideo();
     var current = "motor", touched = false, state = "idle", timers = [], jitter = 0;
 
     function needle(name, frac) {
@@ -919,7 +945,12 @@
       }, 700 + lamps.length * gap + 250);
     }
     var splash = document.querySelector(".splash");
-    setTimeout(bulbCheck, splash && !splash.classList.contains("is-done") ? 2500 : 300);
+    if (splash && !splash.classList.contains("is-done")) {
+      // La intro dura 1,5 s y se puede saltar: la comprobación de luces empieza cuando se va
+      var checked = false, check = function () { if (!checked) { checked = true; setTimeout(bulbCheck, 150); } };
+      document.addEventListener("dbcn:intro-done", check);
+      setTimeout(check, 1700);
+    } else setTimeout(bulbCheck, 300);
 
     // Si deja la cita pedida desde aquí, ya lleva apuntado lo que ha elegido
     var book = sec.querySelector("[data-light-book]");

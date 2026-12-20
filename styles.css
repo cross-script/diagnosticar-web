@@ -45,9 +45,9 @@ em { font-style: normal; color: var(--accent); }
 .splash {
   position: fixed; inset: 0; z-index: 100; background: var(--bg);
   display: grid; place-items: center;
-  animation: splashOut .5s var(--ease-out) 2.6s forwards;
+  animation: splashOut .4s var(--ease-out) 2.3s forwards;
 }
-.splash.is-done { opacity: 0; visibility: hidden; transition: opacity .5s, visibility .5s; }
+.splash.is-done { opacity: 0; visibility: hidden; transition: opacity .3s var(--ease-out), visibility .3s; animation: none; }
 @keyframes splashOut { to { opacity: 0; visibility: hidden; } }
 @keyframes blink { 50% { opacity: .35; } }
 .dots::after { content: ""; animation: dots 1.2s steps(4) infinite; }
@@ -316,13 +316,13 @@ section { position: relative; }
 .ign { width: min(600px, 90vw); text-align: center; }
 .ign-top { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: clamp(10px, 3vw, 26px); }
 .ign-logo { width: clamp(52px, 13vw, 88px); height: auto; border-radius: 50%; filter: drop-shadow(0 0 20px var(--accent)); }
-.ign .d-needle { transition: none; animation: ignSweep 1.9s cubic-bezier(.45,0,.3,1) .25s both; }
+.ign .d-needle { transition: none; animation: ignSweep 1.15s cubic-bezier(.45,0,.3,1) .15s both; }
 .ign [data-ign="rpm"] .d-needle { animation-name: ignSweepRpm; }
 @keyframes ignSweep { 0% { transform: rotate(-135deg); } 48% { transform: rotate(135deg); } 100% { transform: rotate(-135deg); } }
 @keyframes ignSweepRpm { 0% { transform: rotate(-135deg); } 48% { transform: rotate(135deg); } 100% { transform: rotate(-104deg); } }
 .ign-lights { list-style: none; margin: clamp(16px, 4vw, 28px) 0 0; padding: 0; display: flex; justify-content: center; gap: clamp(6px, 2.4vw, 18px); }
-.ign-lights li { width: clamp(28px, 8vw, 44px); color: var(--tc); opacity: .1; animation: ignOn .18s linear .25s forwards, ignOff .3s linear calc(1.2s + var(--i, 0) * .12s) forwards; }
-.ign-lights li.keep { animation: ignOn .18s linear .25s forwards, ignPulse 1s ease-in-out 1.3s infinite; }
+.ign-lights li { width: clamp(28px, 8vw, 44px); color: var(--tc); opacity: .1; animation: ignOn .15s linear .15s forwards, ignOff .25s linear calc(.7s + var(--i, 0) * .07s) forwards; }
+.ign-lights li.keep { animation: ignOn .15s linear .15s forwards, ignPulse .8s ease-in-out .8s infinite; }
 .ign-lights .ti { width: 100%; height: auto; filter: drop-shadow(0 0 6px currentColor); }
 @keyframes ignOn { to { opacity: 1; } }
 @keyframes ignOff { from { opacity: 1; } to { opacity: .1; } }
@@ -418,11 +418,15 @@ section { position: relative; }
   -webkit-mask-image: linear-gradient(#000 66%, transparent);
           mask-image: linear-gradient(#000 66%, transparent);
 }
+/* Vídeo de fondo (Higgsfield): el cuadro de un coche se enciende de noche, en bucle y sin sonido */
+.cp-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%; opacity: 0; transition: opacity 1.2s ease; filter: blur(2px) saturate(1.1); }
+.cp-video.is-on { opacity: .34; }
+.cockpit.is-broken .cp-video { opacity: .18; filter: grayscale(.8); }
 .cp-road { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
 .cp-logo {
   position: absolute; right: calc(var(--pad) - 18px); top: clamp(60px, 5.6vw, 84px); height: clamp(250px, 30vw, 450px); width: auto; max-width: none;
   filter: drop-shadow(0 0 28px rgba(31,111,229,.6)); opacity: .95; transition: opacity .9s ease, filter .9s ease;
-  animation: logoOn 1.5s linear 2.7s both;
+  animation: logoOn 1.5s linear 1.7s both;
 }
 body.is-loaded .cp-logo { animation-delay: .25s; }
 @keyframes logoOnSoft { 0% { opacity: 0; } 16% { opacity: .3; } 24% { opacity: .06; } 42% { opacity: .34; } 50% { opacity: .15; } 70%, 100% { opacity: .38; } }
@@ -435,7 +439,7 @@ body.logo-bg .site-logo { opacity: .075; }
 .cp-shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(10,10,11,.8), rgba(10,10,11,.4) 36%, transparent 56%); }
 .cp-head { position: relative; max-width: min(60%, 820px); margin-bottom: clamp(26px, 3.4vw, 50px); }
 .cp-title { font: 900 clamp(46px, 7vw, 112px)/.9 var(--font-d); text-transform: uppercase; letter-spacing: -.005em; margin: 0 0 22px; }
-.cp-title em { color: var(--amber); text-shadow: 0 0 26px rgba(255,176,32,.5); animation: bulbOn 1.5s linear 2.7s both; }
+.cp-title em { color: var(--amber); text-shadow: 0 0 26px rgba(255,176,32,.5); animation: bulbOn 1.5s linear 1.7s both; }
 body.is-loaded .cp-title em { animation-delay: .25s; }
 @keyframes bulbOn { 0% { color: #3a352b; text-shadow: none; } 18% { color: var(--amber); } 26% { color: #3a352b; text-shadow: none; } 44% { color: var(--amber); } 52% { color: #5a4b2a; } 70%, 100% { color: var(--amber); text-shadow: 0 0 26px rgba(255,176,32,.5); } }
 .cp-lead { max-width: 54ch; margin: 0; color: #dedbd5; font-size: clamp(16px, 1.25vw, 19px); }
@@ -566,6 +570,14 @@ body.is-loaded .cp-title em { animation-delay: .25s; }
   .wa-float { display: none; }
   body { padding-bottom: calc(69px + env(safe-area-inset-bottom, 0px)); }
 }
+@media (max-width: 820px) { .cp-video.is-on { opacity: .42; } }
+/* Vídeos de fondo de las secciones 02 y 03, detrás del título */
+.used, .ecu { isolation: isolate; }
+.sec-video { position: absolute; inset: 0 0 auto 0; height: clamp(380px, 70vh, 680px); z-index: -1; pointer-events: none;
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 50%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 50%, transparent); }
+.sec-video video { width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1.2s ease; filter: blur(1px); }
+.sec-video video.is-on { opacity: .3; }
+.ecu .sec-video video.is-on { opacity: .22; }
 @media (prefers-reduced-motion: reduce) {
   .cp-logo, .cp-title em, .cluster.is-end .cluster-lcd { animation: none; }
 }
@@ -757,4 +769,87 @@ html.cur-on input, html.cur-on textarea, html.cur-on select { cursor: auto !impo
   .shots-2 { grid-template-columns: minmax(0, 1fr); }
   .shots-2 .shot { grid-column: auto; }
   .shot figcaption { padding: 12px 13px 14px; font-size: 13px; }
+}
+
+/* Pantalla de carga: el vídeo del cuadro a pantalla completa, con el logo y el aviso encima */
+.splash { overflow: hidden; }
+.ign-video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 60%; background: #050608; }
+.splash::after { content: ""; position: absolute; inset: 0; background: radial-gradient(70% 60% at 50% 55%, transparent 40%, rgba(5,6,8,.75)), linear-gradient(transparent 55%, rgba(5,6,8,.85)); pointer-events: none; }
+.splash .ign { position: absolute; z-index: 1; left: 0; right: 0; bottom: clamp(28px, 8vh, 80px); width: auto; display: grid; justify-items: center; gap: 14px; }
+.splash .ign-logo { width: clamp(56px, 9vw, 84px); }
+.splash .ign-msg { margin: 0; color: rgba(255,255,255,.7); }
+@media (max-width: 820px) and (orientation: portrait) {
+  /* En vertical el cuadro entero no cabe: banda centrada con los testigos y medio reloj a cada lado */
+  .ign-video { inset: 16% 0 auto; height: 58%; object-position: 50% 55%; -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+}
+
+/* ================= Pulido de tacto (reglas de Emil Kowalski, 2026-12-17) =================
+   Va al final para mandar sobre lo anterior. El hundido al pulsar usa la propiedad `scale`
+   (no `transform`) para sumarse al efecto magnético de los botones de WhatsApp sin pisarlo. */
+
+/* 1. Todo lo que se pulsa se hunde un poco: el botón "contesta" al dedo */
+.btn { transition: background .25s, color .25s, border-color .25s, box-shadow .3s, transform .3s var(--ease-out), scale .16s var(--ease-out); }
+.tl { transition: color .25s, background .25s, border-color .25s, transform .25s var(--ease-out), scale .16s var(--ease-out); }
+.chip { transition: background .25s, color .25s, border-color .25s, transform .25s var(--ease-out), scale .16s var(--ease-out); }
+.cf, .ecu-tab { transition: background .25s, border-color .25s, color .25s, scale .16s var(--ease-out); }
+.sim-go { transition: background .25s, color .25s, border-color .3s, scale .16s var(--ease-out); }
+.cp-also a, a.ct-card { transition: border-color .3s, background .3s, transform .25s var(--ease-out), scale .16s var(--ease-out); }
+.light-back, .light-sim, .nav-toggle, .cta-bar a { transition: scale .16s var(--ease-out); }
+/* Reserva: tipo de servicio, día y hora. Antes `transition: all` */
+.seg span, .days span, .slots span { transition: background .2s, color .2s, border-color .2s, scale .16s var(--ease-out); }
+
+.btn:active, .tl:active, .chip:active, .cf:active, .ecu-tab:active, .sim-go:active:not(:disabled),
+.light-back:active, .light-sim:active:not(:disabled), .nav-toggle:active, .cta-bar a:active,
+.seg label:active > span, .days label:active > input:not(:disabled) + span, .slots label:active > input:not(:disabled) + span { scale: .97; }
+.cp-also a:active, a.ct-card:active { scale: .98; }   /* tarjetas grandes: menos hundido */
+.wa-float:active { scale: .94; }                         /* botón pequeño: algo más */
+
+/* 2. WhatsApp flotante: entra desde el 90 % y fundido, nunca desde la nada */
+.wa-float { transform: scale(.9); opacity: 0; pointer-events: none;
+  transition: transform .3s var(--ease-out), opacity .25s var(--ease-out), scale .16s var(--ease-out); }
+.wa-float.is-visible { transform: scale(1); opacity: 1; pointer-events: auto; }
+.wa-float:hover { transform: scale(1); }
+@media (hover: hover) and (pointer: fine) {
+  .wa-float.is-visible:hover { transform: scale(1.06); }
+}
+
+/* 3. Entradas al bajar: más cortas y con menos recorrido */
+.reveal { transform: translateY(12px); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.steps .step.reveal:nth-child(2), .shots .shot.reveal:nth-of-type(2) { transition-delay: .06s; }
+.steps .step.reveal:nth-child(3), .shots .shot.reveal:nth-of-type(3) { transition-delay: .11s; }
+
+/* 5. Efectos de "levantarse" solo con ratón: en móvil un toque los dejaba pegados */
+@media (hover: none), (pointer: coarse) {
+  .tl:hover, .chip:hover, .ct-card:hover, .cp-also a:hover { transform: none; }
+  .cp-also a:hover i { transform: none; }
+}
+
+/* 6. Filas de servicios: se desplaza el texto, no el hueco (sin recolocar la página) */
+.svc-row { transition: color .3s; }
+.svc-row:hover { padding-left: 0; }
+.svc-n, .svc-name, .svc-tag { transition: color .3s, transform .25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .svc-row:hover .svc-n, .svc-row:hover .svc-name, .svc-row:hover .svc-tag { transform: translateX(14px); }
+}
+
+/* 7. Desplegables de servicios: abren en 0,3 s */
+.svc-body { transition: grid-template-rows .3s var(--ease-out); }
+
+/* Menú del móvil: antes `transition: all` */
+@media (max-width: 820px) {
+  .nav-links { transition: opacity .2s var(--ease-out), transform .25s var(--ease-out), visibility .25s; }
+}
+
+/* 8. Reducir movimiento: se quedan los fundidos, se van los desplazamientos */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { transform: none; transition: opacity .4s ease; }
+  .tl:hover, .chip:hover, .ct-card:hover, .cp-also a:hover, .cp-also a:hover i,
+  .wa-float, .wa-float.is-visible, .wa-float.is-visible:hover { transform: none; }
+  .svc-row:hover .svc-n, .svc-row:hover .svc-name, .svc-row:hover .svc-tag { transform: none; }
+  .nav-links { transform: none; }
+  .sym-panel.is-swap h2, .sym-panel.is-swap dd, .sim-end { animation: scIn .3s ease; }
+  .tl.is-cascade { animation: none; }
+  .ign .d-needle, .ign-lights li, .ign-lights li.keep { animation: none; opacity: 1; }
+  .ign .d-needle { transform: rotate(-135deg); }
 }
